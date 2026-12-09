@@ -36,36 +36,12 @@
           "caption": "Public home — CSIR-NPL Divisions and Technology Catalogue"
         },
         {
-          "src": "bdg_tech_detail.webp",
-          "caption": "Technology detail page from the transfer catalogue"
-        },
-        {
-          "src": "bdg_login.webp",
-          "caption": "Sign-in with OTP + 'Submit a query without login' for guests"
-        },
-        {
           "src": "bdg_hod.webp",
           "caption": "HOD dashboard — workflow tracker and queries assigned to the section"
         },
         {
-          "src": "bdg_scientist.webp",
-          "caption": "Scientist technical-review dashboard"
-        },
-        {
           "src": "bdg_guest.webp",
           "caption": "Guest queries inbox with status tracking"
-        },
-        {
-          "src": "bdg_guest_detail.webp",
-          "caption": "Guest query detail with e-mail reply log"
-        },
-        {
-          "src": "bdg_tools.webp",
-          "caption": "Resources — Excel agreements (TATPAR, SAMARTH, …) shared as online forms"
-        },
-        {
-          "src": "bdg_client.webp",
-          "caption": "Client portal — submit and track queries"
         },
         {
           "src": "bdg_report.webp",
@@ -75,7 +51,7 @@
       "repo": "csir-npl-bdg-portal",
       "repo_private": true,
       "live": "",
-      "note": "Internal CSIR-NPL portal: the source code is private. Screenshots are from a local demo with sample data."
+      "note": "Internal CSIR-NPL portal. Screenshots use sample data."
     },
     {
       "id": "ntp-monitor",
@@ -123,16 +99,12 @@
         {
           "src": "ntp_audit.webp",
           "caption": "Printable traceability audit report against UTC(NPL)"
-        },
-        {
-          "src": "ntp_admin.webp",
-          "caption": "Admin portal — users, registrations, OTP and security settings"
         }
       ],
       "repo": "ntp-server-monitoring",
-      "repo_private": false,
+      "repo_private": true,
       "live": "https://ntp-server-monitoring.onrender.com",
-      "note": "Screenshots from the desktop (local-network) edition with demo data. The live demo is on free hosting and takes ~30-50 s to wake up."
+      "note": "Free hosting: the live demo sleeps when idle and takes ~30–60 s to wake up on the first visit."
     },
     {
       "id": "ntd-portal",
@@ -174,34 +146,14 @@
           "caption": "Displays — add, edit, re-address and enable/disable"
         },
         {
-          "src": "ntd_logs.webp",
-          "caption": "Sync log of every synchronisation attempt (CSV export)"
-        },
-        {
           "src": "ntd_alerts.webp",
           "caption": "E-mail alerts — types, recipients and delivery log"
-        },
-        {
-          "src": "ntd_ntp.webp",
-          "caption": "NTP sources — local NPL servers first, public fallback"
-        },
-        {
-          "src": "ntd_events.webp",
-          "caption": "Online / offline events timeline"
-        },
-        {
-          "src": "ntd_system.webp",
-          "caption": "System health — portal PC, storage, background jobs, audit log"
-        },
-        {
-          "src": "ntd_settings.webp",
-          "caption": "Settings — intervals, NTP servers, alerts"
         }
       ],
       "repo": "ntd-display-portal",
-      "repo_private": false,
+      "repo_private": true,
       "live": "",
-      "note": "Runs inside the lab network (it talks to physical displays). Screenshots are from a demo with simulated displays. Windows EXE is available under Downloads."
+      "note": "Runs inside the lab network (talks to physical displays), so there is no public demo. Screenshots use simulated displays."
     },
     {
       "id": "vidyavoice",
@@ -233,32 +185,12 @@
           "caption": "Desktop home — subjects, daily goal, streak and stars"
         },
         {
-          "src": "vv_architecture.webp",
-          "caption": "System architecture — Raspberry Pi hotspot serving phones offline"
-        },
-        {
           "src": "vv_02_home.webp",
           "caption": "Phone home screen — big colourful subject cards"
         },
         {
-          "src": "vv_05_quiz_question.webp",
-          "caption": "Quiz — questions and options read aloud"
-        },
-        {
           "src": "vv_06_quiz_voice_listening.webp",
           "caption": "Voice answer — say 'A', 'बी' or 'तीसरा'"
-        },
-        {
-          "src": "vv_07_quiz_correct.webp",
-          "caption": "Instant feedback with celebration"
-        },
-        {
-          "src": "vv_09_result.webp",
-          "caption": "Result screen — score ring, stars and time"
-        },
-        {
-          "src": "vv_12_timed_test.webp",
-          "caption": "Timed tests per subject or Mega Test"
         },
         {
           "src": "vv_14_leaderboard.webp",
@@ -267,20 +199,12 @@
         {
           "src": "vv_19_teacher_overview.webp",
           "caption": "Teacher panel overview (PIN protected)"
-        },
-        {
-          "src": "vv_20_teacher_question_bank.webp",
-          "caption": "Browse the 12-lakh question bank"
-        },
-        {
-          "src": "vv_21_teacher_add_question.webp",
-          "caption": "Add a question with live preview"
         }
       ],
       "repo": "vidyavoice",
-      "repo_private": false,
+      "repo_private": true,
       "live": "",
-      "note": "Add the Render link here after deploying the demo (see GUIDE)."
+      "note": "Runs offline on a Raspberry Pi in the classroom. Demo available on request."
     }
   ],
   "earlier": [
@@ -294,7 +218,8 @@
         "Chrony",
         "FirewallD"
       ],
-      "repo": "NTP_Server_Monitoring_Grafana-WAN-"
+      "repo": "NTP_Server_Monitoring_Grafana-WAN-",
+      "repo_private": true
     },
     {
       "title": "Global Server Monitoring Status",
@@ -305,7 +230,8 @@
         "SQLite",
         "Render"
       ],
-      "repo": "Global_server_monitoring_Status"
+      "repo": "Global_server_monitoring_Status",
+      "repo_private": true
     },
     {
       "title": "Network Time Display Sync & Alert System",
@@ -315,7 +241,8 @@
         "NTP",
         "SMTP"
       ],
-      "repo": "Network_Time_Display_Synchronization-Alert-System"
+      "repo": "Network_Time_Display_Synchronization-Alert-System",
+      "repo_private": true
     },
     {
       "title": "Firewall Logs Filter & Visualization",
@@ -323,7 +250,8 @@
       "stack": [
         "Python"
       ],
-      "repo": "Firewall_Logs_data_filter-Visualization"
+      "repo": "Firewall_Logs_data_filter-Visualization",
+      "repo_private": true
     }
   ]
 }

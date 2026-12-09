@@ -63,9 +63,8 @@
     .then((data) => {
       const user = data.github_user;
       renderFeatured(data.featured, user);
-      renderEarlier(data.earlier, user);
+      renderEarlier(data.earlier);
       renderStats(data);
-      loadRepos(user, data);
     })
     .catch((e) => { $("#featured").innerHTML = `<p class="muted">Could not load projects (${esc(e.message)}).</p>`; });
 
@@ -88,11 +87,8 @@
       el.id = p.id;
       const imgs = (p.images || []).map((im) => (typeof im === "string" ? { src: im, caption: "" } : im))
         .map((im) => ({ src: "assets/img/" + im.src, caption: im.caption || "" }));
-      const codeBtn = p.repo_private
-        ? `<span class="btn sm disabled">🔒 Code private</span>`
-        : `<a class="btn sm" href="https://github.com/${esc(user)}/${esc(p.repo)}" target="_blank" rel="noopener">Source code ↗</a>`;
       const liveBtn = p.live ? `<a class="btn sm primary" href="${esc(p.live)}" target="_blank" rel="noopener">▶ Live demo</a>` : "";
-      const relBtn = !p.repo_private ? `<a class="btn sm ghost" href="https://github.com/${esc(user)}/${esc(p.repo)}/releases" target="_blank" rel="noopener">Downloads</a>` : "";
+      const privBtn = `<span class="btn sm disabled lock-btn" title="The source code is not public">🔒 Source code private</span>`;
       el.innerHTML = `
         <div class="gallery">
           <div class="main">${imgs[0] ? `<img src="${esc(imgs[0].src)}" alt="${esc(imgs[0].caption)}" loading="lazy"><span class="count">📸 ${imgs.length} screenshots</span>` : ""}</div>
@@ -100,12 +96,12 @@
           ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((im, i) => `<button class="${i ? "" : "on"}" data-i="${i}" aria-label="${esc(im.caption)}" title="${esc(im.caption)}"><img src="${esc(im.src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
         </div>
         <div>
-          <div class="meta"><span class="badge">${esc(p.category)}</span><span class="badge v">${esc(p.version)}</span>${p.repo_private ? `<span class="badge lock">Private repo</span>` : ""}</div>
+          <div class="meta"><span class="badge">${esc(p.category)}</span><span class="badge v">${esc(p.version)}</span><span class="badge lock">🔒 Private code</span></div>
           <h3>${esc(p.title)}</h3>
           <p class="muted">${esc(p.summary)}</p>
           <ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
           <div class="chips">${p.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>
-          <div class="actions">${liveBtn}${codeBtn}${relBtn}</div>
+          <div class="actions">${liveBtn}${privBtn}</div>
           ${p.note ? `<p class="note">ℹ ${esc(p.note)}</p>` : ""}
           <p class="updated">Last updated: ${esc(p.updated)}</p>
         </div>`;
@@ -122,48 +118,16 @@
     });
   }
 
-  function renderEarlier(list, user) {
+  function renderEarlier(list) {
     $("#earlier").innerHTML = list.map((p) => `
-      <a class="card" href="https://github.com/${esc(user)}/${esc(p.repo)}" target="_blank" rel="noopener">
+      <div class="card">
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
         <div class="chips">${p.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>
-        <div class="foot-row">View on GitHub ↗</div>
-      </a>`).join("");
+        <div class="foot-row">🔒 Source code private</div>
+      </div>`).join("");
     document.querySelectorAll("#earlier .card").forEach(reveal);
   }
 
-  // ---------- all repos from GitHub API (auto-updating) ----------
-  let repos = [];
-  function loadRepos(user, data) {
-    const hide = new Set([`${user}.github.io`.toLowerCase()]);
-    fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`)
-      .then((r) => { if (!r.ok) throw new Error("GitHub API " + r.status); return r.json(); })
-      .then((list) => {
-        repos = list.filter((r) => !r.fork && !hide.has(r.name.toLowerCase()));
-        drawRepos();
-      })
-      .catch(() => {
-        // fallback: show the repos named in projects.json
-        repos = [...data.featured.filter((p) => !p.repo_private).map((p) => ({ name: p.repo, description: p.summary, html_url: `https://github.com/${user}/${p.repo}` })),
-                 ...data.earlier.map((p) => ({ name: p.repo, description: p.summary, html_url: `https://github.com/${user}/${p.repo}` }))];
-        drawRepos();
-      });
-    $("#repo-search").oninput = drawRepos;
-  }
-  function drawRepos() {
-    const q = $("#repo-search").value.trim().toLowerCase();
-    const list = repos.filter((r) => !q || (r.name + " " + (r.description || "") + " " + (r.language || "")).toLowerCase().includes(q));
-    $("#repo-list").innerHTML = list.length ? list.map((r) => `
-      <a class="card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
-        <h3>${esc(r.name.replace(/[_-]+/g, " ").trim())}</h3>
-        <p>${esc(r.description || "No description yet.")}</p>
-        <div class="foot-row">
-          ${r.language ? `<span><i class="lang-dot"></i>${esc(r.language)}</span>` : ""}
-          ${r.stargazers_count ? `<span>★ ${r.stargazers_count}</span>` : ""}
-          ${r.pushed_at ? `<span>Updated ${new Date(r.pushed_at).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</span>` : ""}
-          ${r.homepage ? `<span>🌐 live</span>` : ""}
-        </div>
-      </a>`).join("") : `<p class="muted">No repositories match.</p>`;
-  }
+  window.addEventListener("contextmenu", (e) => { if (e.target.closest(".gallery, .lightbox")) e.preventDefault(); });
 })();
