@@ -165,7 +165,7 @@
         const repos = list.filter((r) => !r.fork && !r.archived && !shown.has(r.name.toLowerCase()) && (r.size || 0) > 5)
           .sort((a, b) => score(b) - score(a));
         const box = $("#more"), sec = $("#more-sec");
-        if (!repos.length) { sec.hidden = true; return; }
+        if (repos.length < 2) { sec.hidden = true; return; }   // too few public repos -> hide section
         const card = (r) => `
           <a class="card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
             <h3>${esc(r.name.replace(/[_-]+/g, " ").trim())}</h3>

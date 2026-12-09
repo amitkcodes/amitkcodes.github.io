@@ -100,7 +100,7 @@
           "caption": "Per-server measurement history"
         }
       ],
-      "repo": "ntp-server-monitoring",
+      "repo": "Global_server_monitoring_Status",
       "repo_private": false,
       "live": "https://ntp-server-monitoring.onrender.com",
       "note": "Free hosting: the live demo can take ~30–60 s to wake up on the first visit."
@@ -209,50 +209,44 @@
   "earlier": [
     {
       "title": "NTP Server Monitoring with Grafana (WAN)",
-      "summary": "Polls Indian and global NTP servers every 5 min with a thread pool, stores offset/delay in PostgreSQL and shows Grafana dashboards with alerts.",
+      "summary": "Polls Indian and global NTP servers every 5 minutes with a thread pool, stores offset and delay in PostgreSQL, shows Grafana dashboards and sends e-mail alerts. Runs on Red Hat and Windows.",
       "stack": [
         "Python",
         "PostgreSQL",
         "Grafana",
-        "Chrony",
-        "FirewallD"
+        "SMTP",
+        "Red Hat"
       ],
       "repo": "NTP_Server_Monitoring_Grafana-WAN-"
     },
     {
-      "title": "Global Server Monitoring Status",
-      "summary": "Flask REST API that checks NTP servers worldwide in parallel and serves realtime status and history.",
-      "stack": [
-        "Python",
-        "Flask",
-        "SQLite",
-        "Render"
-      ],
-      "repo": "Global_server_monitoring_Status"
-    },
-    {
       "title": "Network Time Display Sync & Alert System",
-      "summary": "First version of the NTD sync tool: keeps network time displays synchronized and raises alerts — the base that grew into the NTD Display Portal.",
+      "summary": "First version of the NTD tool: syncs network time displays to NTP, falls back to a public server when needed, and sends e-mail and SMS alerts (SMSChef API).",
       "stack": [
         "Python",
         "NTP",
-        "SMTP"
+        "SMTP",
+        "SMS API"
       ],
       "repo": "Network_Time_Display_Synchronization-Alert-System"
     },
     {
       "title": "Firewall Logs Filter & Visualization",
-      "summary": "Filters firewall log data and visualizes traffic patterns.",
+      "summary": "Python scripts that filter firewall log data, load it into a database and visualise the traffic patterns.",
       "stack": [
-        "Python"
+        "Python",
+        "PostgreSQL"
       ],
       "repo": "Firewall_Logs_data_filter-Visualization"
     }
   ],
   "github_hide": [
+    "BDG_Portal_Application",
+    "Global_server_monitoring_Status",
     "amitkcodes",
     "amitkcodes.github.io",
-    "csir-npl-bdg-portal"
+    "csir-npl-bdg-portal",
+    "ntp-server-monitoring"
   ],
   "_help_github_hide": "Repos listed here never appear in 'More from GitHub'. Add any repo name you don't want to show."
 }
