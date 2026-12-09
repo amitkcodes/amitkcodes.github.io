@@ -55,56 +55,55 @@
     },
     {
       "id": "ntp-monitor",
-      "title": "NTP Servers Monitoring (Time Dissemination)",
+      "title": "NTP Servers Monitoring Worldwide",
       "short": "NTP Monitor",
-      "category": "Monitoring Dashboard · Cloud + Desktop",
-      "version": "v3.4.11",
-      "updated": "2026-12-08",
-      "summary": "Monitors NTP time servers (offset, delay, stratum, root dispersion, availability), keeps unlimited history and produces traceability audits against the IST reference of CSIR-NPL.",
+      "category": "Monitoring Dashboard · Live on Render",
+      "version": "v1",
+      "updated": "2026-12-09",
+      "summary": "A live web dashboard that checks national and global NTP time servers every 5 minutes and shows how far each server's clock is off, how long it takes to answer, and whether it is online.",
       "highlights": [
-        "Same code runs online (Render + Postgres) and as a Windows EXE inside a private network",
-        "Live status, performance score, inter-comparison of up to 8 servers, time-series charts",
-        "Full RFC 5905 reply decoding, traceability chain to stratum-1, printable audit report",
-        "Admin portal with OTP (email/SMS) sign-in, registrations, activity log",
-        "GitHub Actions workflow builds the Windows EXE automatically"
+        "Queries 15 time servers (CSIR-NPL, NIC, NIST, Google, Microsoft, NTP Pool) in parallel every 5 minutes",
+        "Offset, network delay, server response time (T3 − T2), root delay, root dispersion and precision",
+        "Online / Error status table with colour coding and IST timestamps",
+        "Bar charts for every metric and per-server history",
+        "REST API (/api/realtime, /api/history), SQLite storage, deployed on Render with Gunicorn"
       ],
       "stack": [
         "Python",
         "Flask",
         "ntplib",
-        "PostgreSQL",
         "SQLite",
         "Chart.js",
+        "Bootstrap",
         "Gunicorn",
-        "PyInstaller",
-        "GitHub Actions"
+        "Render"
       ],
       "images": [
         {
-          "src": "ntp_live.webp",
-          "caption": "Live synchronisation status of 20 time servers with traceability to IST"
+          "src": "ntp_v1_table.webp",
+          "caption": "Real-time status of 15 national and global NTP servers"
         },
         {
-          "src": "ntp_timeseries.webp",
-          "caption": "Time series — 7 days of offset measurements per server"
+          "src": "ntp_v1_offset.webp",
+          "caption": "Time offset of every server (ms)"
         },
         {
-          "src": "ntp_compare.webp",
-          "caption": "Inter-comparison of up to 8 servers against a common reference"
+          "src": "ntp_v1_delay.webp",
+          "caption": "Network delay to every server (ms)"
         },
         {
-          "src": "ntp_performance.webp",
-          "caption": "Performance scorecard — availability, offset σ, delay, jitter"
+          "src": "ntp_v1_dispersion.webp",
+          "caption": "Root dispersion and root delay"
         },
         {
-          "src": "ntp_audit.webp",
-          "caption": "Printable traceability audit report against UTC(NPL)"
+          "src": "ntp_v1_history.webp",
+          "caption": "Per-server measurement history"
         }
       ],
       "repo": "ntp-server-monitoring",
       "repo_private": false,
       "live": "https://ntp-server-monitoring.onrender.com",
-      "note": "Free hosting: the live demo sleeps when idle and takes ~30–60 s to wake up on the first visit."
+      "note": "Free hosting: the live demo can take ~30–60 s to wake up on the first visit."
     },
     {
       "id": "ntd-portal",
