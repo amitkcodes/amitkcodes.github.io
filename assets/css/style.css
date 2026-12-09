@@ -167,3 +167,5 @@ img{max-width:100%;display:block}
 @media (max-width:640px){.lightbox .lb-nav{width:40px;height:40px;font-size:1.5rem}.lb-prev{left:6px}.lb-next{right:6px}}
 .gallery{min-width:0}.proj>div{min-width:0}
 .lock-btn{opacity:.75}
+.gh-link{color:var(--accent2);font-weight:600;text-decoration:none}a.gh-link:hover{text-decoration:underline}
+[hidden]{display:none!important}

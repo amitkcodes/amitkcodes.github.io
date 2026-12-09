@@ -64,6 +64,8 @@
       const user = data.github_user;
       renderFeatured(data.featured, user);
       renderEarlier(data.earlier);
+      checkRepos(user);
+      loadMore(user, data);
       renderStats(data);
     })
     .catch((e) => { $("#featured").innerHTML = `<p class="muted">Could not load projects (${esc(e.message)}).</p>`; });
@@ -88,7 +90,7 @@
       const imgs = (p.images || []).map((im) => (typeof im === "string" ? { src: im, caption: "" } : im))
         .map((im) => ({ src: "assets/img/" + im.src, caption: im.caption || "" }));
       const liveBtn = p.live ? `<a class="btn sm primary" href="${esc(p.live)}" target="_blank" rel="noopener">▶ Live demo</a>` : "";
-      const privBtn = `<span class="btn sm disabled lock-btn" title="The source code is not public">🔒 Source code private</span>`;
+      const privBtn = `<span class="btn sm disabled lock-btn code-slot" data-repo="${p.repo_private ? "" : esc(p.repo)}" title="The source code is not public">🔒 Source code private</span>`;
       el.innerHTML = `
         <div class="gallery">
           <div class="main">${imgs[0] ? `<img src="${esc(imgs[0].src)}" alt="${esc(imgs[0].caption)}" loading="lazy"><span class="count">📸 ${imgs.length} screenshots</span>` : ""}</div>
@@ -96,7 +98,7 @@
           ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((im, i) => `<button class="${i ? "" : "on"}" data-i="${i}" aria-label="${esc(im.caption)}" title="${esc(im.caption)}"><img src="${esc(im.src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
         </div>
         <div>
-          <div class="meta"><span class="badge">${esc(p.category)}</span><span class="badge v">${esc(p.version)}</span><span class="badge lock">🔒 Private code</span></div>
+          <div class="meta"><span class="badge">${esc(p.category)}</span><span class="badge v">${esc(p.version)}</span></div>
           <h3>${esc(p.title)}</h3>
           <p class="muted">${esc(p.summary)}</p>
           <ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
@@ -124,9 +126,66 @@
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
         <div class="chips">${p.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>
-        <div class="foot-row">🔒 Source code private</div>
+        <div class="foot-row"><span class="code-slot" data-repo="${esc(p.repo)}">🔒 Source code private</span></div>
       </div>`).join("");
     document.querySelectorAll("#earlier .card").forEach(reveal);
+  }
+
+
+  // ---------- GitHub: show a link only when the repo is PUBLIC ----------
+  const repoCache = {};
+  function repoInfo(user, repo) {
+    if (!repoCache[repo]) repoCache[repo] = fetch(`https://api.github.com/repos/${user}/${repo}`)
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    return repoCache[repo];
+  }
+  function checkRepos(user) {
+    document.querySelectorAll(".code-slot[data-repo]").forEach(async (el) => {
+      const repo = el.dataset.repo;
+      if (!repo) return;
+      const info = await repoInfo(user, repo);
+      if (info && !info.private) {
+        const a = document.createElement("a");
+        a.href = info.html_url; a.target = "_blank"; a.rel = "noopener";
+        a.className = el.classList.contains("btn") ? "btn sm" : "gh-link";
+        a.textContent = "GitHub ↗";
+        el.replaceWith(a);
+      }
+    });
+  }
+
+  // ---------- More from GitHub: best public repos, picked automatically ----------
+  function loadMore(user, data) {
+    const shown = new Set([...data.featured.map((p) => p.repo), ...data.earlier.map((p) => p.repo), ...(data.github_hide || [])].map((x) => String(x).toLowerCase()));
+    fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => {
+        const score = (r) => (r.stargazers_count || 0) * 6 + (r.description ? 4 : 0) + (r.homepage ? 3 : 0) + (r.language ? 2 : 0)
+          + Math.log10((r.size || 1) + 1) + (Date.now() - new Date(r.pushed_at) < 365 * 864e5 ? 2 : 0);
+        const repos = list.filter((r) => !r.fork && !r.archived && !shown.has(r.name.toLowerCase()) && (r.size || 0) > 5)
+          .sort((a, b) => score(b) - score(a));
+        const box = $("#more"), sec = $("#more-sec");
+        if (!repos.length) { sec.hidden = true; return; }
+        const card = (r) => `
+          <a class="card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+            <h3>${esc(r.name.replace(/[_-]+/g, " ").trim())}</h3>
+            <p>${esc(r.description || "Project on GitHub.")}</p>
+            <div class="foot-row">
+              ${r.language ? `<span><i class="lang-dot"></i>${esc(r.language)}</span>` : ""}
+              ${r.stargazers_count ? `<span>★ ${r.stargazers_count}</span>` : ""}
+              <span>${new Date(r.pushed_at).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</span>
+              ${r.homepage ? `<span>🌐 live</span>` : ""}
+              <span class="gh-link">GitHub ↗</span>
+            </div>
+          </a>`;
+        box.innerHTML = repos.slice(0, 9).map(card).join("");
+        box.querySelectorAll(".card").forEach(reveal);
+        if (repos.length > 9) {
+          const b = $("#more-all"); b.hidden = false; b.textContent = `Show all ${repos.length} projects`;
+          b.onclick = () => { box.innerHTML = repos.map(card).join(""); b.hidden = true; };
+        }
+      })
+      .catch(() => { $("#more-sec").hidden = true; });
   }
 
   window.addEventListener("contextmenu", (e) => { if (e.target.closest(".gallery, .lightbox")) e.preventDefault(); });
