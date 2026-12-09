@@ -17,12 +17,65 @@
         "Excel-driven agreement tools (TATPAR, SAMVAD, SAMARTH, SAMPARC, TILAK) rendered as online forms",
         "PDF pipeline reports, analytics dashboard (Plotly Dash), custom admin console with OTP sign-in"
       ],
-      "stack": ["Python", "Django 5", "PostgreSQL", "Plotly Dash", "ReportLab", "openpyxl", "Whitenoise"],
-      "images": ["bdg_catalog.webp", "bdg_login.webp"],
+      "stack": [
+        "Python",
+        "Django 5",
+        "PostgreSQL",
+        "Plotly Dash",
+        "ReportLab",
+        "openpyxl",
+        "Whitenoise"
+      ],
+      "images": [
+        {
+          "src": "bdg_dashboard.webp",
+          "caption": "BDG analytics dashboard — KPIs, query status, monthly trend, division & route analysis"
+        },
+        {
+          "src": "bdg_home.webp",
+          "caption": "Public home — CSIR-NPL Divisions and Technology Catalogue"
+        },
+        {
+          "src": "bdg_tech_detail.webp",
+          "caption": "Technology detail page from the transfer catalogue"
+        },
+        {
+          "src": "bdg_login.webp",
+          "caption": "Sign-in with OTP + 'Submit a query without login' for guests"
+        },
+        {
+          "src": "bdg_hod.webp",
+          "caption": "HOD dashboard — workflow tracker and queries assigned to the section"
+        },
+        {
+          "src": "bdg_scientist.webp",
+          "caption": "Scientist technical-review dashboard"
+        },
+        {
+          "src": "bdg_guest.webp",
+          "caption": "Guest queries inbox with status tracking"
+        },
+        {
+          "src": "bdg_guest_detail.webp",
+          "caption": "Guest query detail with e-mail reply log"
+        },
+        {
+          "src": "bdg_tools.webp",
+          "caption": "Resources — Excel agreements (TATPAR, SAMARTH, …) shared as online forms"
+        },
+        {
+          "src": "bdg_client.webp",
+          "caption": "Client portal — submit and track queries"
+        },
+        {
+          "src": "bdg_report.webp",
+          "caption": "Auto-generated PDF pipeline report with CSIR + NPL branding"
+        }
+      ],
       "repo": "csir-npl-bdg-portal",
       "repo_private": true,
       "live": "",
-      "note": "Internal CSIR-NPL portal: the source code is kept private. Screenshots are from a local demo."
+      "note": "Internal CSIR-NPL portal: the source code is private. Screenshots are from a local demo with sample data."
     },
     {
       "id": "ntp-monitor",
@@ -39,12 +92,47 @@
         "Admin portal with OTP (email/SMS) sign-in, registrations, activity log",
         "GitHub Actions workflow builds the Windows EXE automatically"
       ],
-      "stack": ["Python", "Flask", "ntplib", "PostgreSQL", "SQLite", "Chart.js", "Gunicorn", "PyInstaller", "GitHub Actions"],
-      "images": ["ntp_dashboard.webp", "ntp_admin.webp"],
+      "stack": [
+        "Python",
+        "Flask",
+        "ntplib",
+        "PostgreSQL",
+        "SQLite",
+        "Chart.js",
+        "Gunicorn",
+        "PyInstaller",
+        "GitHub Actions"
+      ],
+      "images": [
+        {
+          "src": "ntp_live.webp",
+          "caption": "Live synchronisation status of 20 time servers with traceability to IST"
+        },
+        {
+          "src": "ntp_timeseries.webp",
+          "caption": "Time series — 7 days of offset measurements per server"
+        },
+        {
+          "src": "ntp_compare.webp",
+          "caption": "Inter-comparison of up to 8 servers against a common reference"
+        },
+        {
+          "src": "ntp_performance.webp",
+          "caption": "Performance scorecard — availability, offset σ, delay, jitter"
+        },
+        {
+          "src": "ntp_audit.webp",
+          "caption": "Printable traceability audit report against UTC(NPL)"
+        },
+        {
+          "src": "ntp_admin.webp",
+          "caption": "Admin portal — users, registrations, OTP and security settings"
+        }
+      ],
       "repo": "ntp-server-monitoring",
       "repo_private": false,
       "live": "https://ntp-server-monitoring.onrender.com",
-      "note": "Free hosting: the live demo sleeps when idle and takes ~30-50 s to wake up on first visit."
+      "note": "Screenshots from the desktop (local-network) edition with demo data. The live demo is on free hosting and takes ~30-50 s to wake up."
     },
     {
       "id": "ntd-portal",
@@ -61,12 +149,59 @@
         "Add/edit displays, change IPs, sync logs, settings — all from the browser",
         "Pure Python standard library → ships as a single .exe"
       ],
-      "stack": ["Python (stdlib only)", "HTML/CSS/JS", "SMTP", "PyInstaller", "Windows"],
-      "images": ["ntd_dashboard.webp"],
+      "stack": [
+        "Python (stdlib only)",
+        "HTML/CSS/JS",
+        "SMTP",
+        "PyInstaller",
+        "Windows"
+      ],
+      "images": [
+        {
+          "src": "ntd_dashboard.webp",
+          "caption": "Dashboard — every display's sync and online status at a glance"
+        },
+        {
+          "src": "ntd_wall.webp",
+          "caption": "TV / wall mode for the control room"
+        },
+        {
+          "src": "ntd_insights.webp",
+          "caption": "Insights — sync results, availability and clock offset trends"
+        },
+        {
+          "src": "ntd_displays.webp",
+          "caption": "Displays — add, edit, re-address and enable/disable"
+        },
+        {
+          "src": "ntd_logs.webp",
+          "caption": "Sync log of every synchronisation attempt (CSV export)"
+        },
+        {
+          "src": "ntd_alerts.webp",
+          "caption": "E-mail alerts — types, recipients and delivery log"
+        },
+        {
+          "src": "ntd_ntp.webp",
+          "caption": "NTP sources — local NPL servers first, public fallback"
+        },
+        {
+          "src": "ntd_events.webp",
+          "caption": "Online / offline events timeline"
+        },
+        {
+          "src": "ntd_system.webp",
+          "caption": "System health — portal PC, storage, background jobs, audit log"
+        },
+        {
+          "src": "ntd_settings.webp",
+          "caption": "Settings — intervals, NTP servers, alerts"
+        }
+      ],
       "repo": "ntd-display-portal",
       "repo_private": false,
       "live": "",
-      "note": "Runs inside the lab network (it talks to physical displays), so there is no public live demo. Download the EXE from Releases."
+      "note": "Runs inside the lab network (it talks to physical displays). Screenshots are from a demo with simulated displays. Windows EXE is available under Downloads."
     },
     {
       "id": "vidyavoice",
@@ -83,8 +218,65 @@
         "Load-tested to 600 simulated students on one CPU core",
         "100+ automated tests; research paper written in IJERT format"
       ],
-      "stack": ["Python", "Flask", "SQLite", "Waitress", "Web Speech API", "Raspberry Pi", "Playwright"],
-      "images": ["vv_24_desktop_home.webp", "vv_02_home.webp", "vv_05_quiz_question.webp", "vv_19_teacher_overview.webp", "vv_14_leaderboard.webp"],
+      "stack": [
+        "Python",
+        "Flask",
+        "SQLite",
+        "Waitress",
+        "Web Speech API",
+        "Raspberry Pi",
+        "Playwright"
+      ],
+      "images": [
+        {
+          "src": "vv_24_desktop_home.webp",
+          "caption": "Desktop home — subjects, daily goal, streak and stars"
+        },
+        {
+          "src": "vv_architecture.webp",
+          "caption": "System architecture — Raspberry Pi hotspot serving phones offline"
+        },
+        {
+          "src": "vv_02_home.webp",
+          "caption": "Phone home screen — big colourful subject cards"
+        },
+        {
+          "src": "vv_05_quiz_question.webp",
+          "caption": "Quiz — questions and options read aloud"
+        },
+        {
+          "src": "vv_06_quiz_voice_listening.webp",
+          "caption": "Voice answer — say 'A', 'बी' or 'तीसरा'"
+        },
+        {
+          "src": "vv_07_quiz_correct.webp",
+          "caption": "Instant feedback with celebration"
+        },
+        {
+          "src": "vv_09_result.webp",
+          "caption": "Result screen — score ring, stars and time"
+        },
+        {
+          "src": "vv_12_timed_test.webp",
+          "caption": "Timed tests per subject or Mega Test"
+        },
+        {
+          "src": "vv_14_leaderboard.webp",
+          "caption": "Leaderboard with podium"
+        },
+        {
+          "src": "vv_19_teacher_overview.webp",
+          "caption": "Teacher panel overview (PIN protected)"
+        },
+        {
+          "src": "vv_20_teacher_question_bank.webp",
+          "caption": "Browse the 12-lakh question bank"
+        },
+        {
+          "src": "vv_21_teacher_add_question.webp",
+          "caption": "Add a question with live preview"
+        }
+      ],
       "repo": "vidyavoice",
       "repo_private": false,
       "live": "",
@@ -95,25 +287,42 @@
     {
       "title": "NTP Server Monitoring with Grafana (WAN)",
       "summary": "Polls Indian and global NTP servers every 5 min with a thread pool, stores offset/delay in PostgreSQL and shows Grafana dashboards with alerts.",
-      "stack": ["Python", "PostgreSQL", "Grafana", "Chrony", "FirewallD"],
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "Grafana",
+        "Chrony",
+        "FirewallD"
+      ],
       "repo": "NTP_Server_Monitoring_Grafana-WAN-"
     },
     {
       "title": "Global Server Monitoring Status",
       "summary": "Flask REST API that checks NTP servers worldwide in parallel and serves realtime status and history.",
-      "stack": ["Python", "Flask", "SQLite", "Render"],
+      "stack": [
+        "Python",
+        "Flask",
+        "SQLite",
+        "Render"
+      ],
       "repo": "Global_server_monitoring_Status"
     },
     {
       "title": "Network Time Display Sync & Alert System",
       "summary": "First version of the NTD sync tool: keeps network time displays synchronized and raises alerts — the base that grew into the NTD Display Portal.",
-      "stack": ["Python", "NTP", "SMTP"],
+      "stack": [
+        "Python",
+        "NTP",
+        "SMTP"
+      ],
       "repo": "Network_Time_Display_Synchronization-Alert-System"
     },
     {
       "title": "Firewall Logs Filter & Visualization",
       "summary": "Filters firewall log data and visualizes traffic patterns.",
-      "stack": ["Python"],
+      "stack": [
+        "Python"
+      ],
       "repo": "Firewall_Logs_data_filter-Visualization"
     }
   ]

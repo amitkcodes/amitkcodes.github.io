@@ -28,11 +28,30 @@
   }
   tick(); setInterval(tick, 1000);
 
-  // ---------- lightbox ----------
+  // ---------- lightbox (gallery with prev / next) ----------
   const lb = $("#lightbox");
-  function openLB(src, alt) { lb.querySelector("img").src = src; lb.querySelector("img").alt = alt || ""; lb.hidden = false; }
-  lb.onclick = (e) => { if (e.target !== lb.querySelector("img")) lb.hidden = true; };
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.hidden = true; });
+  let lbList = [], lbIdx = 0;
+  function showLB() {
+    const it = lbList[lbIdx];
+    lb.querySelector("img").src = it.src; lb.querySelector("img").alt = it.caption || "";
+    lb.querySelector("figcaption").textContent = `${lbIdx + 1} / ${lbList.length}  ·  ${it.caption || ""}`;
+  }
+  function openLB(list, i) { lbList = list; lbIdx = i; showLB(); lb.hidden = false; document.body.style.overflow = "hidden"; }
+  function closeLB() { lb.hidden = true; document.body.style.overflow = ""; }
+  const step = (d) => { lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLB(); };
+  lb.querySelector(".lb-prev").onclick = (e) => { e.stopPropagation(); step(-1); };
+  lb.querySelector(".lb-next").onclick = (e) => { e.stopPropagation(); step(1); };
+  lb.querySelector(".lb-close").onclick = closeLB;
+  lb.onclick = (e) => { if (e.target === lb) closeLB(); };
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLB();
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") step(-1);
+  });
+  let tx = 0;
+  lb.addEventListener("touchstart", (e) => (tx = e.touches[0].clientX), { passive: true });
+  lb.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
 
   // ---------- reveal on scroll ----------
   const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 }) : null;
@@ -67,7 +86,8 @@
       const el = document.createElement("article");
       el.className = "proj";
       el.id = p.id;
-      const imgs = p.images || [];
+      const imgs = (p.images || []).map((im) => (typeof im === "string" ? { src: im, caption: "" } : im))
+        .map((im) => ({ src: "assets/img/" + im.src, caption: im.caption || "" }));
       const codeBtn = p.repo_private
         ? `<span class="btn sm disabled">🔒 Code private</span>`
         : `<a class="btn sm" href="https://github.com/${esc(user)}/${esc(p.repo)}" target="_blank" rel="noopener">Source code ↗</a>`;
@@ -75,8 +95,9 @@
       const relBtn = !p.repo_private ? `<a class="btn sm ghost" href="https://github.com/${esc(user)}/${esc(p.repo)}/releases" target="_blank" rel="noopener">Downloads</a>` : "";
       el.innerHTML = `
         <div class="gallery">
-          <div class="main">${imgs[0] ? `<img src="assets/img/${esc(imgs[0])}" alt="${esc(p.title)} screenshot" loading="lazy">` : ""}</div>
-          ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((im, i) => `<button class="${i ? "" : "on"}" data-src="assets/img/${esc(im)}" aria-label="Screenshot ${i + 1}"><img src="assets/img/${esc(im)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+          <div class="main">${imgs[0] ? `<img src="${esc(imgs[0].src)}" alt="${esc(imgs[0].caption)}" loading="lazy"><span class="count">📸 ${imgs.length} screenshots</span>` : ""}</div>
+          <p class="cap">${esc(imgs[0] ? imgs[0].caption : "")}</p>
+          ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((im, i) => `<button class="${i ? "" : "on"}" data-i="${i}" aria-label="${esc(im.caption)}" title="${esc(im.caption)}"><img src="${esc(im.src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
         </div>
         <div>
           <div class="meta"><span class="badge">${esc(p.category)}</span><span class="badge v">${esc(p.version)}</span>${p.repo_private ? `<span class="badge lock">Private repo</span>` : ""}</div>
@@ -88,13 +109,14 @@
           ${p.note ? `<p class="note">ℹ ${esc(p.note)}</p>` : ""}
           <p class="updated">Last updated: ${esc(p.updated)}</p>
         </div>`;
-      const main = el.querySelector(".main");
-      main.onclick = () => { const i = main.querySelector("img"); if (i) openLB(i.src, i.alt); };
-      el.querySelectorAll(".thumbs button").forEach((b) => (b.onclick = () => {
-        el.querySelectorAll(".thumbs button").forEach((x) => x.classList.remove("on"));
-        b.classList.add("on");
-        main.querySelector("img").src = b.dataset.src;
-      }));
+      const main = el.querySelector(".main"), cap = el.querySelector(".cap");
+      let cur = 0;
+      const show = (i) => {
+        cur = i; main.querySelector("img").src = imgs[i].src; cap.textContent = imgs[i].caption;
+        el.querySelectorAll(".thumbs button").forEach((x, j) => x.classList.toggle("on", j === i));
+      };
+      main.onclick = () => imgs.length && openLB(imgs, cur);
+      el.querySelectorAll(".thumbs button").forEach((b) => (b.onclick = () => show(+b.dataset.i)));
       box.appendChild(el);
       reveal(el);
     });
